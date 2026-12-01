@@ -1,0 +1,48 @@
+name: Release EnvBridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build twine
+      - run: python -m unittest discover -s tests -v && python -m build && twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view v0.1.0 >/dev/null 2>&1; then gh release create v0.1.0 --target "$GITHUB_SHA" --title "EnvBridge 0.1.0" --notes "Convert Python notebooks for Colab, Kaggle, Jupyter and VS Code. Try the runnable demo linked in the README." dist/*; fi
+          image=ghcr.io/unique50101/envbridge:0.1.0
+          docker build --label "org.opencontainers.image.source=https://github.com/Unique50101/envbridge" -t "$image" .
+          docker run --rm "$image" --help
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+  pypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true

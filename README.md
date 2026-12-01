@@ -2,7 +2,7 @@
 
 Move a saved Python notebook between Google Colab, Kaggle, Jupyter and VS Code. EnvBridge writes a separate notebook and a cell-by-cell report. Conversion runs locally without executing cells or installing their dependencies.
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) [![Kaggle demo](https://img.shields.io/badge/Kaggle-Import_demo-1684aa)](https://github.com/Unique50101/envbridge/blob/main/README.md#kaggle) [![View notebook](https://img.shields.io/badge/Jupyter-View_demo-e76f00)](https://github.com/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-Open_demo-007ACC)](https://vscode.dev/github/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) [![PyPI](https://img.shields.io/pypi/v/envbridge)](https://pypi.org/project/envbridge/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) [![Kaggle demo](https://img.shields.io/badge/Kaggle-Import_demo-1684aa)](https://github.com/Unique50101/envbridge/blob/main/README.md#kaggle) [![View notebook](https://img.shields.io/badge/Jupyter-View_demo-e76f00)](https://github.com/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-Open_demo-007ACC)](https://vscode.dev/github/Unique50101/envbridge/blob/main/examples/EnvBridge.ipynb) 
 
 ## Quick start
 
